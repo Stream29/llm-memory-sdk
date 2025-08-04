@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 
 from pydantic import BaseModel, Field
 
@@ -33,3 +34,24 @@ class ShortTermMemory(BaseModel):
 class MemoryRetrieveResult(BaseModel):
     short_term_memory: ShortTermMemory
     long_term_memory: str
+
+class ShortTermMemoryUpdateRequest(BaseModel):
+    messages: Sequence[Message] = Field(description="Incoming agent messages that may contain new information.")
+    current_short_term_memory: ShortTermMemory = Field(description="Current short-term memory that maybe need to update.")  # noqa: E501
+
+class LongTermMemoryRetrieveCheckRequest(BaseModel):
+    short_term_memory: ShortTermMemory = Field(description="Current short-term memory that indicates working context.")
+    cached_result: str = Field(description="Cached result from previous retrieve.")
+    memory_abstracts: Sequence[MemoryItemAbstract] = Field(description="Abstracts of all memory items in long-term memory.")  # noqa: E501
+
+class LongTermMemoryRetrieveCheckResponse(BaseModel):
+    update: bool = Field(description="Whether the cached_result needs to be updated with information in long-term memory.")  # noqa: E501
+    relevant_memory_names: Sequence[str] = Field(description="Names of memory items that are relevant to the current context.")  # noqa: E501
+
+class LongTermMemoryUpdateCachedValueRequest(BaseModel):
+    short_term_memory: ShortTermMemory = Field(description="Current short-term memory that indicates working context.")
+    cached_result: str = Field(description="Cached result from previous retrieve.")
+    relevant_memory_items: Sequence[MemoryItem] = Field(description="Memory items that are relevant to the current context.")  # noqa: E501
+
+class LongTermMemoryUpdateCachedValueResponse(BaseModel):
+    updated_cached_result: str = Field(description="Updated cached result.")

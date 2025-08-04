@@ -3,7 +3,8 @@ from typing import TypeVar
 
 from pydantic import BaseModel
 
-from .convention import LlmGenerator, Message
+from .convention import LlmGenerator
+from .entities import Message
 
 T = TypeVar('T', bound=BaseModel)
 
