@@ -1,3 +1,3 @@
-from .convention import LlmGenerator
+from .convention import LlmGenerator, LongTermMemory, MemorySession
 
-__all__ = ['LlmGenerator']
+__all__ = ['LlmGenerator', 'LongTermMemory', 'MemorySession']
